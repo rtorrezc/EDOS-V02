@@ -498,3 +498,4 @@ h1, h2, h3, p { margin-top: 0; }
   .topbar { align-items: flex-start; }
   .heroCard h2 { font-size: 28px; }
 }
+.listItem{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff}.small{font-size:12px}.linkButton{border:0;background:transparent;color:#5546dc;font-weight:750;padding:0}

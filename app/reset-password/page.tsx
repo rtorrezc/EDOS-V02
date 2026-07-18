@@ -1,0 +1,5 @@
+"use client";
+import {FormEvent,useState} from "react";
+import {useRouter} from "next/navigation";
+import {supabase} from "@/lib/supabase";
+export default function ResetPassword(){const router=useRouter();const [password,setPassword]=useState("");const [error,setError]=useState("");const [message,setMessage]=useState("");async function submit(e:FormEvent){e.preventDefault();const {error}=await supabase.auth.updateUser({password});if(error)setError(error.message);else{setMessage("Contraseña actualizada.");setTimeout(()=>router.replace("/dashboard"),900)}}return <main className="authPanel" style={{minHeight:"100vh"}}><form className="authCard" onSubmit={submit}><div className="kicker">Seguridad</div><h1>Nueva contraseña</h1><div className="field"><label>Contraseña</label><input className="input" type="password" minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></div>{error&&<div className="error">{error}</div>}{message&&<div className="success">{message}</div>}<div className="btnRow"><button className="btn btnPrimary btnFull">Guardar contraseña</button></div></form></main>}

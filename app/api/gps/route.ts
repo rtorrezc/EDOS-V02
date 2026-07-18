@@ -156,6 +156,16 @@ Analiza el contexto y encuentra el siguiente paso correcto.
       );
     }
 
+    const usage = responseData.usage || {};
+    await supabase.from("ai_usage").insert({
+      user_id: userData.user.id,
+      project_id: project.id,
+      model: process.env.OPENAI_MODEL || "gpt-5-mini",
+      input_tokens: usage.input_tokens || 0,
+      output_tokens: usage.output_tokens || 0,
+      total_tokens: usage.total_tokens || 0
+    });
+
     return NextResponse.json({ analysis: parsed });
   } catch (error) {
     console.error(error);

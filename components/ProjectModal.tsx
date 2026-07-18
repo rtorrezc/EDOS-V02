@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import type { Stage } from "@/lib/types";
+import type { Project, Stage } from "@/lib/types";
 
 const stages: Stage[] = [
   "Idea",
@@ -13,6 +13,7 @@ const stages: Stage[] = [
 ];
 
 type Props = {
+  project?: Project | null;
   onClose: () => void;
   onCreate: (values: {
     name: string;
@@ -22,11 +23,11 @@ type Props = {
   }) => Promise<void>;
 };
 
-export default function ProjectModal({ onClose, onCreate }: Props) {
-  const [name, setName] = useState("");
-  const [idea, setIdea] = useState("");
-  const [stage, setStage] = useState<Stage>("Idea");
-  const [goal90, setGoal90] = useState("");
+export default function ProjectModal({ project, onClose, onCreate }: Props) {
+  const [name, setName] = useState(project?.name ?? "");
+  const [idea, setIdea] = useState(project?.idea ?? "");
+  const [stage, setStage] = useState<Stage>(project?.stage ?? "Idea");
+  const [goal90, setGoal90] = useState(project?.goal_90 ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -45,8 +46,8 @@ export default function ProjectModal({ onClose, onCreate }: Props) {
   return (
     <div className="modalBackdrop">
       <form className="modal" onSubmit={submit}>
-        <div className="kicker">Momento mágico</div>
-        <h1>Convierte tu idea en un proyecto.</h1>
+        <div className="kicker">{project ? "Editar proyecto" : "Momento mágico"}</div>
+        <h1>{project ? "Actualiza la fuente de verdad." : "Convierte tu idea en un proyecto."}</h1>
         <p className="muted">
           No necesitas ordenarla. Escribe libremente; EDOS hará el trabajo pesado.
         </p>
@@ -108,7 +109,7 @@ export default function ProjectModal({ onClose, onCreate }: Props) {
             Cancelar
           </button>
           <button className="btn btnPrimary" disabled={busy}>
-            {busy ? "Creando..." : "Crear proyecto"}
+            {busy ? "Guardando..." : project ? "Guardar cambios" : "Crear proyecto"}
           </button>
         </div>
       </form>

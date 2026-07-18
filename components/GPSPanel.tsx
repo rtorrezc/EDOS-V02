@@ -79,6 +79,16 @@ export default function GPSPanel({ project, onApplied }: Props) {
       setError(error.message);
       return;
     }
+    await supabase.from("decisions").insert({
+      project_id: project.id, user_id: project.user_id,
+      title: "Dirección definida por Business GPS", context: blocker,
+      decision: analysis.priority, next_step: analysis.next_step, source: "gps"
+    });
+    await supabase.from("missions").insert({
+      project_id: project.id, user_id: project.user_id,
+      title: analysis.next_step, description: analysis.priority,
+      completion_criteria: analysis.completion_criteria, priority: 1
+    });
     onApplied(data as Project);
   }
 
@@ -136,7 +146,7 @@ export default function GPSPanel({ project, onApplied }: Props) {
                 Ajustar respuesta
               </button>
               <button className="btn btnPrimary" onClick={applyAnalysis} disabled={busy}>
-                Guardar dirección
+                Guardar dirección y crear misión
               </button>
             </div>
           </>

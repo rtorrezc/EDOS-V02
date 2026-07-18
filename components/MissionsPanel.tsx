@@ -1,0 +1,10 @@
+"use client";
+import {useState} from "react";
+import {supabase} from "@/lib/supabase";
+import type {Mission,Project} from "@/lib/types";
+export default function MissionsPanel({project,missions,onChange}:{project:Project;missions:Mission[];onChange:(m:Mission[])=>void}){
+ const [title,setTitle]=useState(""); const [description,setDescription]=useState("");
+ async function add(){if(!title.trim())return;const {data,error}=await supabase.from("missions").insert({project_id:project.id,user_id:project.user_id,title,description,priority:missions.length+1}).select().single();if(!error&&data){onChange([...missions,data as Mission]);setTitle("");setDescription("")}}
+ async function toggle(m:Mission){const done=m.status!=="done";const {data,error}=await supabase.from("missions").update({status:done?"done":"in_progress",completed_at:done?new Date().toISOString():null}).eq("id",m.id).select().single();if(!error&&data)onChange(missions.map(x=>x.id===m.id?data as Mission:x))}
+ return <div className="grid grid2"><section className="card"><div className="kicker">Misiones guiadas</div><h2>Convierte la estrategia en acción.</h2><div className="field"><label>Nueva misión</label><input className="input" value={title} onChange={e=>setTitle(e.target.value)} placeholder="Ej. Entrevistar a 3 clientes"/></div><div className="field"><label>Descripción</label><textarea className="textarea" value={description} onChange={e=>setDescription(e.target.value)}/></div><div className="btnRow"><button className="btn btnPrimary" onClick={add}>Añadir misión</button></div></section><section className="card"><h3>Misiones del proyecto</h3>{missions.length===0?<p className="muted">Todavía no hay misiones.</p>:missions.map(m=><div className="step" key={m.id}><div className="stepMark">{m.status==="done"?"✓":"→"}</div><div style={{flex:1}}><strong>{m.title}</strong><p>{m.description}</p><button className="btn btnOutline" onClick={()=>toggle(m)}>{m.status==="done"?"Reabrir":"Completar"}</button></div></div>)}</section></div>
+}

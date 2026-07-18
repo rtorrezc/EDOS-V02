@@ -1,19 +1,10 @@
 # Changelog
-
+## v0.3.0
+- Memoria estratégica e historial de decisiones.
+- Misiones guiadas.
+- Edición de proyectos.
+- Recuperación de contraseña.
+- Registro y panel de tokens de IA.
+- Business GPS crea una misión y una decisión automáticamente.
 ## v0.2.0
-
-- Se añadió autenticación con Supabase.
-- Se añadió persistencia de proyectos en la nube.
-- Se añadió soporte para múltiples proyectos.
-- Se añadió Business GPS conectado a OpenAI.
-- Se añadió RLS para aislamiento de datos por usuario.
-- Se convirtió el prototipo estático en una aplicación Next.js.
-- Se conservó la experiencia de prioridad única y progreso visible.
-
-## v0.1.0
-
-- Primer MVP estático.
-- Onboarding.
-- Creación de proyecto local.
-- Business GPS simulado.
-- Dashboard y progreso.
+- Autenticación, Supabase, múltiples proyectos y Business GPS con IA.

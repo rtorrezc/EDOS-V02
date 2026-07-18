@@ -1,20 +1,13 @@
 "use client";
 
-import { FormEvent, Suspense, useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 export default function AuthPage() {
-  return (
-    <Suspense fallback={null}>
-      <AuthPageInner />
-    </Suspense>
-  );
-}
-
-function AuthPageInner() {
-  const router = useRouter();  const params = useSearchParams();
+  const router = useRouter();
+  const params = useSearchParams();
   const [mode, setMode] = useState<"login" | "signup">(
     params.get("mode") === "signup" ? "signup" : "login"
   );
@@ -30,6 +23,17 @@ function AuthPageInner() {
       if (data.session) router.replace("/dashboard");
     });
   }, [router]);
+
+  async function recoverPassword() {
+    if (!email) { setError("Escribe tu correo primero."); return; }
+    setBusy(true); setError(""); setMessage("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`
+    });
+    setBusy(false);
+    if (error) setError(error.message);
+    else setMessage("Te enviamos un enlace para cambiar tu contraseña.");
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -137,6 +141,14 @@ function AuthPageInner() {
               {busy ? "Procesando..." : mode === "signup" ? "Crear mi cuenta" : "Ingresar"}
             </button>
           </div>
+
+          {mode === "login" && (
+            <p style={{fontSize:13, marginTop:14}}>
+              <button type="button" className="linkButton" onClick={recoverPassword}>
+                Olvidé mi contraseña
+              </button>
+            </p>
+          )}
 
           <p className="muted" style={{fontSize:13, marginTop:18}}>
             {mode === "signup" ? "¿Ya tienes cuenta?" : "¿Todavía no tienes cuenta?"}{" "}

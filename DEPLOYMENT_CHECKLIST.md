@@ -1,18 +1,11 @@
-# Lista de despliegue EDOS v0.2
-
-- [ ] Crear proyecto de Supabase.
-- [ ] Ejecutar `supabase/schema.sql`.
-- [ ] Copiar URL y anon key.
-- [ ] Crear una OpenAI API key.
-- [ ] Crear `.env.local` para pruebas.
-- [ ] Ejecutar `npm install`.
-- [ ] Ejecutar `npm run dev`.
-- [ ] Registrar un usuario de prueba.
-- [ ] Crear un proyecto.
-- [ ] Ejecutar Business GPS.
-- [ ] Subir el código a GitHub.
-- [ ] Importar el repositorio en Vercel.
-- [ ] Configurar variables en Vercel.
-- [ ] Configurar Site URL y Redirect URLs en Supabase.
-- [ ] Probar el entorno de producción.
-- [ ] Mantener xconecta.net fuera de producción hasta validar el flujo.
+# Despliegue EDOS v0.3
+- [ ] Respaldar v0.2.
+- [ ] Ejecutar `supabase/migration_v0.3.sql`.
+- [ ] Subir v0.3 a GitHub.
+- [ ] Confirmar build de Vercel.
+- [ ] Añadir redirect `/reset-password` en Supabase.
+- [ ] Probar edición de proyecto.
+- [ ] Probar Business GPS.
+- [ ] Verificar decisión y misión automáticas.
+- [ ] Verificar tokens en Uso de IA.
+- [ ] Probar en móvil.
